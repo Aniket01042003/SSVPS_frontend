@@ -1,0 +1,24 @@
+.bc{
+  border: 2px solid red;
+}
+
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float{
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes scroll {
+  0% { opacity:0; transform: translateY(0); }
+  50% { opacity:1; }
+  100% { opacity:0; transform: translateY(8px); }
+}
+
+.animate-scroll{
+  animation: scroll 2s infinite;
+}
