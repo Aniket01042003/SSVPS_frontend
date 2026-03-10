@@ -144,30 +144,31 @@ export default function Facility({ setVal }) {
 
                                 <div className="mt-8 w-16 h-1 bg-green-500 rounded"></div>
                             </div>
-
                             {/* ACTIVITIES GRID */}
-                            <div className="grid grid-cols-2 gap-5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
 
                                 {activities.map((activity, i) => (
                                     <div
                                         key={i}
-                                        className="flex items-center gap-3 bg-green-50 
+                                        className="flex items-start gap-3 bg-green-50 
             hover:bg-green-100 transition 
-            rounded-xl px-4 py-4 text-sm font-medium text-gray-700"
+            rounded-xl px-4 py-3 sm:px-4 sm:py-4 
+            text-sm sm:text-base font-medium text-gray-700"
                                     >
 
-                                        <span className="w-8 h-8 flex items-center justify-center
-            rounded-lg bg-white shadow text-green-600">
+                                        <span className="min-w-8 h-8 flex items-center justify-center
+            rounded-lg bg-white shadow text-green-600 text-sm">
                                             ✓
                                         </span>
 
-                                        {activity}
+                                        <span className="leading-snug">
+                                            {activity}
+                                        </span>
 
                                     </div>
                                 ))}
 
                             </div>
-
                         </div>
 
                     </div>

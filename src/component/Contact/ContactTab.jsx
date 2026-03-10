@@ -30,7 +30,7 @@ export default function ContactTab({setVal}) {
           </p>
 
           <h2 className="text-4xl md:text-5xl font-serif mt-4 text-gray-800">
-            Contact Us
+            Contact <span className="text-green-600" >Us</span>
           </h2>
 
           <div className="w-16 h-1 bg-green-500 mx-auto mt-6 rounded-full"></div>

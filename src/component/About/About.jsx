@@ -12,7 +12,7 @@ export default function About({setVal}) {
       className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-[#fdfaf4]"
     >
       <div className="max-w-6xl mx-auto space-y-20">
-        <div className="text-2xl md:text-5xl text-center">About Us</div>
+        <div className="text-2xl md:text-5xl text-center">About <span className="text-green-600" >Us</span></div>
         {/* Quote + Story */}
         <div className="grid md:grid-cols-2 gap-12 items-center">
 

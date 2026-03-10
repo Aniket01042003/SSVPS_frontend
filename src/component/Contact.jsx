@@ -15,77 +15,106 @@ export default function Contact() {
 
   return (
     <section className="py-24 bg-[#fdfaf4] px-6">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
 
         {/* Heading */}
         <div className="text-center mb-16">
           <p className="uppercase tracking-widest text-green-600 text-xs">
             Get In Touch
           </p>
+
           <h2 className="text-4xl md:text-5xl font-serif mt-4">
-            Contact Us
+            Contact <span className="text-green-600">Us</span>
           </h2>
+
+          <p className="text-gray-600 max-w-2xl mx-auto mt-6">
+            If you have any questions regarding admissions, facilities, or
+            school activities, feel free to contact us.
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
-          {/* LEFT INFO */}
-          <div className="space-y-8">
+          {/* LEFT CONTACT INFO */}
+          <div className="space-y-6">
 
-            <div className="flex gap-4 items-start">
-              <div className="bg-green-100 text-green-600 p-3 rounded-lg">
+            {/* Address */}
+            <div className="flex gap-5 p-6 bg-white rounded-2xl shadow-sm border border-green-100 hover:shadow-md transition">
+
+              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-green-100 text-green-600 text-lg">
                 <FaMapMarkerAlt />
               </div>
+
               <div>
-                <h4 className="font-semibold text-lg">School Address</h4>
-                <p className="text-gray-600">
+                <h4 className="font-semibold text-lg text-gray-800">
+                  School Address
+                </h4>
+
+                <p className="text-gray-600 text-sm mt-1">
                   Shree Swami Vivekanand Public School <br />
                   Your City, Your State, India
                 </p>
               </div>
+
             </div>
 
-            <div className="flex gap-4 items-start">
-              <div className="bg-green-100 text-green-600 p-3 rounded-lg">
+            {/* Phone */}
+            <div className="flex gap-5 p-6 bg-white rounded-2xl shadow-sm border border-green-100 hover:shadow-md transition">
+
+              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-green-100 text-green-600 text-lg">
                 <FaPhoneAlt />
               </div>
+
               <div>
-                <h4 className="font-semibold text-lg">Phone</h4>
-                <p className="text-gray-600">+91 XXXXX XXXXX</p>
+                <h4 className="font-semibold text-lg text-gray-800">
+                  Phone
+                </h4>
+
+                <p className="text-gray-600 text-sm mt-1">
+                  +91 XXXXX XXXXX
+                </p>
               </div>
+
             </div>
 
-            <div className="flex gap-4 items-start">
-              <div className="bg-green-100 text-green-600 p-3 rounded-lg">
+            {/* WhatsApp */}
+            <div className="flex gap-5 p-6 bg-white rounded-2xl shadow-sm border border-green-100 hover:shadow-md transition">
+
+              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-green-100 text-green-600 text-lg">
                 <FaWhatsapp />
               </div>
+
               <div>
-                <h4 className="font-semibold text-lg">WhatsApp</h4>
-                <p className="text-gray-600">
+                <h4 className="font-semibold text-lg text-gray-800">
+                  WhatsApp
+                </h4>
+
+                <p className="text-gray-600 text-sm mt-1">
                   Send us a message directly on WhatsApp
                 </p>
               </div>
+
             </div>
 
           </div>
 
-          {/* FORM */}
-          <div className="bg-white p-8 rounded-2xl shadow-lg border border-green-100 space-y-5">
+          {/* CONTACT FORM */}
+          <div className="bg-white p-8 md:p-10 rounded-3xl shadow-lg border border-green-100 space-y-6">
 
             <input
-              className="w-full border border-gray-200 p-3 rounded-lg focus:outline-none focus:border-green-500"
+              className="w-full border border-gray-200 px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition"
               placeholder="Your Name"
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
 
             <input
-              className="w-full border border-gray-200 p-3 rounded-lg focus:outline-none focus:border-green-500"
+              className="w-full border border-gray-200 px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition"
               placeholder="Phone Number"
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
             />
 
             <textarea
-              className="w-full border border-gray-200 p-3 rounded-lg focus:outline-none focus:border-green-500"
+              className="w-full border border-gray-200 px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition"
               placeholder="Your Message"
               rows="4"
               onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -93,14 +122,16 @@ export default function Contact() {
 
             <button
               onClick={sendWhatsapp}
-              className="bg-green-600 hover:bg-green-700 transition text-white px-6 py-3 rounded-lg w-full font-semibold"
+              className="flex items-center justify-center gap-3 bg-green-600 hover:bg-green-700 transition text-white px-6 py-3 rounded-xl w-full font-semibold shadow-md"
             >
-              Send Message on WhatsApp
+              <FaWhatsapp />
+              Send Message
             </button>
 
           </div>
 
         </div>
+
       </div>
     </section>
   );

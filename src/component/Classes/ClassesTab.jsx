@@ -132,7 +132,7 @@ export default function ClassesTab({ setVal }) {
         </p>
 
         <h1 className="text-4xl md:text-5xl font-serif mt-4">
-          Classes & Academic Programs
+          Classes & <span className="text-green-600">Academic </span>Programs
         </h1>
 
         <p className="max-w-2xl mx-auto mt-6 text-gray-600">

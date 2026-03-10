@@ -59,96 +59,124 @@ export default function MandatoryDisclosure({ setVal }) {
 
   const Section = ({ icon, title, children }) => (
     <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-gray-100">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8">
-        <div className="bg-linear-to-br from-green-500 to-green-700 text-white p-4 rounded-2xl text-2xl sm:text-xl shadow-md">
+      <div className="flex items-center gap-4 mb-8">
+        <div className="bg-linear-to-br from-green-500 to-green-700 text-white p-4 rounded-2xl text-xl shadow-md">
           {icon}
         </div>
-        <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800">{title}</h2>
+
+        <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800">
+          {title}
+        </h2>
       </div>
+
       {children}
     </div>
   );
 
   const InfoCard = ({ title, value }) => (
-    <div className="bg-gray-50 hover:bg-white transition border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md wrap-break-word">
+    <div className="bg-gray-50 hover:bg-white transition border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md">
       <p className="text-sm text-gray-500">{title}</p>
       <p className="font-semibold text-gray-800 mt-1">{value}</p>
     </div>
   );
 
-  const DownloadCard = ({ name, file }) => (
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-gray-50 hover:bg-white border border-gray-100 rounded-xl p-4 sm:p-5 shadow-sm hover:shadow-md w-full sm:w-[48%] md:w-[31%] wrap-break-word">
-      <span className="font-medium text-gray-700 wrap-break-word">{name}</span>
+  const DownloadRow = ({ name, file }) => (
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-200 py-4 px-4 hover:bg-white transition">
+
+      <div className="flex items-center gap-3 text-gray-700">
+        <FaFileAlt className="text-green-600" />
+        <span className="font-medium">{name}</span>
+      </div>
+
       <a
         href={file}
         download
-        className="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition mt-3 sm:mt-0 w-full sm:w-auto justify-center"
+        className="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm w-fit"
       >
         <FaDownload />
         Download
       </a>
+
     </div>
   );
 
   return (
     <div className="bg-[#fdfaf4] min-h-screen">
+
       {/* HERO */}
-      <div className="bg-linear-to-r from-green-700 to-green-500 text-white py-16 sm:py-20 px-4 sm:px-10 text-center">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">
+      <div className="bg-linear-to-r from-green-700 to-green-500 text-white py-16 sm:py-20 px-6 text-center">
+
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">
           Mandatory Public Disclosure
         </h1>
-        <p className="mt-4 text-green-100 max-w-full sm:max-w-xl md:max-w-2xl mx-auto text-sm sm:text-base md:text-lg">
-          Information published in accordance with CBSE guidelines for transparency and public access.
+
+        <p className="mt-4 text-green-100 max-w-2xl mx-auto text-sm sm:text-base">
+          Information published in accordance with CBSE guidelines for
+          transparency and public access.
         </p>
+
       </div>
 
       {/* CONTENT */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-10 md:px-16 py-12 sm:py-16 md:py-20 space-y-12 sm:space-y-16">
+      <div className="max-w-6xl mx-auto px-6 py-14 space-y-14">
+
         {/* GENERAL INFO */}
         <Section icon={<FaSchool />} title="General Information">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {generalInfo.map((item, i) => (
               <InfoCard key={i} {...item} />
             ))}
           </div>
+
         </Section>
 
         {/* DOCUMENTS */}
         <Section icon={<FaFileAlt />} title="Documents & Information">
-          <div className="flex flex-wrap gap-4">
+
+          <div className="bg-gray-50 rounded-xl border border-gray-200 divide-y">
             {documents.map((doc, i) => (
-              <DownloadCard key={i} {...doc} />
+              <DownloadRow key={i} {...doc} />
             ))}
           </div>
+
         </Section>
 
         {/* RESULTS */}
         <Section icon={<FaChartBar />} title="Results & Academics">
-          <div className="flex flex-wrap gap-4">
+
+          <div className="bg-gray-50 rounded-xl border border-gray-200 divide-y">
             {results.map((doc, i) => (
-              <DownloadCard key={i} {...doc} />
+              <DownloadRow key={i} {...doc} />
             ))}
           </div>
+
         </Section>
 
         {/* STAFF */}
         <Section icon={<FaUserTie />} title="Staff Information">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {staff.map((item, i) => (
               <InfoCard key={i} title={item.name} value={item.value} />
             ))}
           </div>
+
         </Section>
 
         {/* INFRASTRUCTURE */}
         <Section icon={<FaBuilding />} title="School Infrastructure">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {infrastructure.map((item, i) => (
               <InfoCard key={i} title={item.name} value={item.value} />
             ))}
           </div>
+
         </Section>
+
       </div>
+
     </div>
   );
 }
