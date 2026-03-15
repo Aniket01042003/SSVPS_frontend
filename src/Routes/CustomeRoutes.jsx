@@ -10,6 +10,7 @@ import EventDetails from '../component/Events/EventDetails.jsx';
 import ContactTab from '../component/Contact/ContactTab.jsx';
 import About from '../component/About/About.jsx';
 import MandatoryDisclosure from '../component/MandatoryDisclosure/MandatoryDisclosure.jsx';
+import Gallery from '../component/Gallery/Gallery.jsx';
 
 export default function CustomeRoutes() {
   const [val, setVal] = useState('');
@@ -20,6 +21,7 @@ export default function CustomeRoutes() {
       <Routes>
         <Route path='/' element={<Home setVal={setVal} />} />
         <Route path='/about' element={<About setVal={setVal} />} />
+        <Route path='/gallery' element={<Gallery setVal={setVal} />} />
         <Route path='/classes' element={<ClassesTab setVal={setVal} />} />
         <Route path='/facilities' element={<Facility setVal={setVal} />} />
         <Route path='/events' element={<Events setVal={setVal} />} />

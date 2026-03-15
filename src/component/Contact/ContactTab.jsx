@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FaPhoneAlt, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
 
-export default function ContactTab({setVal}) {
+export default function ContactTab({ setVal }) {
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -13,11 +13,33 @@ export default function ContactTab({setVal}) {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }, [setVal])
 
-  const sendWhatsapp = () => {
-    const text = `Name: ${form.name}%0APhone: ${form.phone}%0AMessage: ${form.message}`;
-    window.open(`https://wa.me/91XXXXXXXXXX?text=${text}`);
-  };
+  const sendToWhatsApp = () => {
+    if (!form.name || !form.phone || !form.message) {
+      alert("Please fill all required fields");
+      return;
+    }
 
+    const whatsappNumber = "919359945745";
+
+    const text = `
+New Contact Enquiry
+-------------------
+Name: ${form.name}
+Contact: ${form.phone}
+
+Message:
+${form.message}
+`;
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+    window.open(url, "_blank");
+
+    setForm({
+      name: "",
+      phone: "",
+      message: "",
+    });
+  };
   return (
     <section className="py-24 bg-linear-to-b from-[#fdfaf4] to-white px-6">
       <div className="max-w-6xl mx-auto">
@@ -57,7 +79,7 @@ export default function ContactTab({setVal}) {
 
                 <p className="text-gray-600 text-sm mt-1">
                   Shree Swami Vivekanand Public School <br />
-                  Your City, Your State, India
+                  In front of mahakal petrol pump, Gondia Amgaon - 441902
                 </p>
               </div>
 
@@ -77,7 +99,7 @@ export default function ContactTab({setVal}) {
                 </h4>
 
                 <p className="text-gray-600 text-sm mt-1">
-                  +91 XXXXX XXXXX
+                  +91 7249027622, +91 9359945745
                 </p>
               </div>
 
@@ -133,8 +155,8 @@ export default function ContactTab({setVal}) {
             />
 
             <button
-              onClick={sendWhatsapp}
-              className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg w-full font-semibold transition transform hover:scale-[1.02]"
+              onClick={sendToWhatsApp}
+              className="flex items-center cursor-pointer justify-center gap-2 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg w-full font-semibold transition transform hover:scale-[1.02]"
             >
               <FaWhatsapp />
               Send Message on WhatsApp

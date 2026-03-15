@@ -8,9 +8,25 @@ export default function Contact() {
     message: "",
   });
 
-  const sendWhatsapp = () => {
+  const sendToWhatsApp = () => {
+    if (!form.name || !form.phone || !form.message) {
+      alert("Please fill all required fields");
+      return;
+    }
+
+    const whatsappNumber = "919359945745";
+
     const text = `Name: ${form.name}%0APhone: ${form.phone}%0AMessage: ${form.message}`;
-    window.open(`https://wa.me/91XXXXXXXXXX?text=${text}`);
+
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+    window.open(url, "_blank");
+
+    setForm({
+      name: "",
+      phone: "",
+      message: "",
+    });
   };
 
   return (
@@ -52,7 +68,7 @@ export default function Contact() {
 
                 <p className="text-gray-600 text-sm mt-1">
                   Shree Swami Vivekanand Public School <br />
-                  Your City, Your State, India
+                  In front of mahakal petrol pump, Gondia Amgaon - 441902
                 </p>
               </div>
 
@@ -71,7 +87,7 @@ export default function Contact() {
                 </h4>
 
                 <p className="text-gray-600 text-sm mt-1">
-                  +91 XXXXX XXXXX
+                  +91 7249027622, +91 9359945745
                 </p>
               </div>
 
@@ -121,8 +137,8 @@ export default function Contact() {
             />
 
             <button
-              onClick={sendWhatsapp}
-              className="flex items-center justify-center gap-3 bg-green-600 hover:bg-green-700 transition text-white px-6 py-3 rounded-xl w-full font-semibold shadow-md"
+              onClick={sendToWhatsApp}
+              className="flex items-center cursor-pointer justify-center gap-3 bg-green-600 hover:bg-green-700 transition text-white px-6 py-3 rounded-xl w-full font-semibold shadow-md"
             >
               <FaWhatsapp />
               Send Message

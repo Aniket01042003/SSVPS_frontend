@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   FaDownload,
   FaSchool,
@@ -7,21 +7,42 @@ import {
   FaBuilding,
   FaChartBar,
 } from "react-icons/fa";
+import { API_BASE_URL } from "../../Config/apiConfig.js";
+import axios from "axios";
 
 export default function MandatoryDisclosure({ setVal }) {
+  const [doc, setDoc] = useState([]);
+  const [result, setResult] = useState([]);
   useEffect(() => {
     setVal("Mandatory Disclosure");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [setVal]);
 
+  useEffect(() => {
+    const fetchPDFs = async () => {
+      try {
+        const [res1, res2] = await Promise.all([
+          axios.get(`${API_BASE_URL}/pdfdoc/document`),
+          axios.get(`${API_BASE_URL}/pdfdoc/result`)
+        ]);
+        setDoc(res1.data);
+        setResult(res2.data);
+
+      } catch (err) {
+        console.error("Error fetching PDFs:", err);
+      }
+    };
+    fetchPDFs();
+  }, []);
+
   const generalInfo = [
-    { title: "Name of the School", value: "Swami Vivekananda School" },
-    { title: "Affiliation Number", value: "1234567" },
-    { title: "School Code", value: "65432" },
-    { title: "Complete Address", value: "Amgaon, Maharashtra, India" },
+    { title: "Name of the School", value: "Shree Swami Vivekanand Public School Risama, Amgaon" },
+    { title: "Affiliation Number", value: "1131005" },
+    { title: "School Code", value: "30977" },
+    { title: "Complete Address", value: "In front of mahakal petrol pump, Gondia Amgaon - 441902" },
     { title: "Principal Name", value: "Dr. ABC XYZ" },
-    { title: "School Email", value: "school@email.com" },
-    { title: "Contact Number", value: "+91 9876543210" },
+    { title: "School Email", value: "ssvpsra@email.com" },
+    { title: "Contact Number", value: "+91 7249027622, +91 9359945745" },
   ];
 
   const documents = [
@@ -42,18 +63,19 @@ export default function MandatoryDisclosure({ setVal }) {
 
   const staff = [
     { name: "Principal", value: "1" },
-    { name: "Total Teachers", value: "35" },
-    { name: "PGT", value: "10" },
-    { name: "TGT", value: "12" },
-    { name: "PRT", value: "13" },
+    { name: "Total Teachers", value: "50" },
+    { name: "Post Graduate Teachers (PGT)", value: "-" },
+    { name: "Trained Graduate Teachers (TGT)", value: "16" },
+    { name: "Primary Teachers (PRT)", value: "19" },
   ];
 
   const infrastructure = [
-    { name: "Total Campus Area", value: "3 Acres" },
-    { name: "No. of Classrooms", value: "40" },
+    { name: "Total Campus Area", value: "9,000 sq. m." },
+    { name: "Number of Classrooms", value: "55" },
     { name: "Science Laboratories", value: "3" },
-    { name: "Computer Labs", value: "2" },
-    { name: "Library", value: "1 (5000+ Books)" },
+    { name: "Computer Laboratories", value: "1" },
+    { name: "Library", value: "1 (5,000+ books)" },
+    { name: "Other Facilities", value: "1 Music Room, 1 Auditorium, 1 Dance Room" },
     { name: "Sports Facilities", value: "Football Ground, Basketball Court" },
   ];
 
@@ -80,18 +102,20 @@ export default function MandatoryDisclosure({ setVal }) {
     </div>
   );
 
-  const DownloadRow = ({ name, file }) => (
+  const DownloadRow = (doc) => (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-200 py-4 px-4 hover:bg-white transition">
 
       <div className="flex items-center gap-3 text-gray-700">
         <FaFileAlt className="text-green-600" />
-        <span className="font-medium">{name}</span>
+        <span className="font-medium">{doc.title}</span>
       </div>
 
       <a
-        href={file}
-        download
-        className="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm w-fit"
+        href={doc?.docUrl?.url}
+        target="_blank"
+        rel="noreferrer"
+        download={doc?.title || "document.pdf"} // optional filename
+        className="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm w-fit cursor-pointer"
       >
         <FaDownload />
         Download
@@ -135,7 +159,7 @@ export default function MandatoryDisclosure({ setVal }) {
         <Section icon={<FaFileAlt />} title="Documents & Information">
 
           <div className="bg-gray-50 rounded-xl border border-gray-200 divide-y">
-            {documents.map((doc, i) => (
+            {doc.map((doc, i) => (
               <DownloadRow key={i} {...doc} />
             ))}
           </div>
@@ -146,8 +170,19 @@ export default function MandatoryDisclosure({ setVal }) {
         <Section icon={<FaChartBar />} title="Results & Academics">
 
           <div className="bg-gray-50 rounded-xl border border-gray-200 divide-y">
-            {results.map((doc, i) => (
+            {result.map((doc, i) => (
               <DownloadRow key={i} {...doc} />
+            ))}
+          </div>
+
+        </Section>
+
+        {/* INFRASTRUCTURE */}
+        <Section icon={<FaBuilding />} title="School Infrastructure">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {infrastructure.map((item, i) => (
+              <InfoCard key={i} title={item.name} value={item.value} />
             ))}
           </div>
 
@@ -164,16 +199,6 @@ export default function MandatoryDisclosure({ setVal }) {
 
         </Section>
 
-        {/* INFRASTRUCTURE */}
-        <Section icon={<FaBuilding />} title="School Infrastructure">
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {infrastructure.map((item, i) => (
-              <InfoCard key={i} title={item.name} value={item.value} />
-            ))}
-          </div>
-
-        </Section>
 
       </div>
 

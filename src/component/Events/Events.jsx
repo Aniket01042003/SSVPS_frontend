@@ -1,49 +1,40 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import EventCard from "./EventCard";
+import axios from "axios";
+import { API_BASE_URL } from "../../Config/apiConfig.js";
 
-export default function Events({setVal}) {
+export default function Events({ setVal }) {
 
-  const events = [
-    {
-      id: 1,
-      title: "Annual Sports Day",
-      date: "12 January 2025",
-      image: "eg.jpeg",
-    },
-    {
-      id: 2,
-      title: "Independence Day Celebration",
-      date: "15 August 2025",
-      image: "eg.jpeg",
-    },
-    {
-      id: 3,
-      title: "Science Exhibition",
-      date: "20 September 2025",
-      image: "eg.jpeg",
-    },
-    {
-      id: 4,
-      title: "Annual Cultural Program",
-      date: "5 December 2025",
-      image: "eg.jpeg",
-    },
-  ];
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(()=>{
+  const fetchEvents = async () => {
+    try {
+      setLoading(true);
+
+      const res = await axios.get(`${API_BASE_URL}/events`);
+
+      setEvents(res.data.data); // adjust if your API structure differs
+    } catch (error) {
+      console.error("Event fetch error", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     setVal("Events");
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  },[setVal])
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    fetchEvents();
+  }, [setVal]);
 
   return (
     <section className="py-24 bg-[#fdfaf4] px-6">
-
       <div className="max-w-7xl mx-auto">
 
         {/* Heading */}
-
         <div className="text-center mb-16">
-
           <p className="uppercase text-green-600 tracking-widest text-xs">
             School Events
           </p>
@@ -56,47 +47,40 @@ export default function Events({setVal}) {
             Explore the memorable moments and celebrations that make our
             school life vibrant and inspiring.
           </p>
-
         </div>
 
         {/* Events Grid */}
-
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
 
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
-
-        </div>
-
-        {/* Pagination */}
-
-        <div className="flex justify-center mt-16 gap-3">
-
-          <button className="px-4 py-2 border rounded-lg bg-white hover:bg-green-50">
-            Prev
-          </button>
-
-          <button className="px-4 py-2 bg-green-600 text-white rounded-lg">
-            1
-          </button>
-
-          <button className="px-4 py-2 border rounded-lg hover:bg-green-50">
-            2
-          </button>
-
-          <button className="px-4 py-2 border rounded-lg hover:bg-green-50">
-            3
-          </button>
-
-          <button className="px-4 py-2 border rounded-lg bg-white hover:bg-green-50">
-            Next
-          </button>
+          {loading
+            ? [...Array(6)].map((_, i) => (
+                <div
+                  key={i}
+                  className="bg-white rounded-xl shadow-md overflow-hidden animate-pulse"
+                >
+                  <div className="h-56 bg-gray-200"></div>
+                  <div className="p-5 space-y-3">
+                    <div className="h-4 bg-gray-200 rounded w-24"></div>
+                    <div className="h-5 bg-gray-300 rounded w-3/4"></div>
+                    <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                  </div>
+                </div>
+              ))
+            : events.map((event) => (
+                <EventCard
+                  key={event._id}
+                  event={{
+                    id: event._id,
+                    title: event.eventname,
+                    date: new Date(event.date).toLocaleDateString(),
+                    image: event.masterImg?.url,
+                  }}
+                />
+              ))}
 
         </div>
 
       </div>
-
     </section>
   );
 }
