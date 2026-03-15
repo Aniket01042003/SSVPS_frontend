@@ -23,7 +23,7 @@ export default function Home({ setVal }) {
 
       <Marquee />
 
-      <Achievements />
+      {/* <Achievements /> */}
 
       <Leadership />
 

@@ -39,27 +39,27 @@ export default function MandatoryDisclosure({ setVal }) {
     { title: "Name of the School", value: "Shree Swami Vivekanand Public School Risama, Amgaon" },
     { title: "Affiliation Number", value: "1131005" },
     { title: "School Code", value: "30977" },
+    { title: "Principal Name", value: "Mrs. Smriti Chapariya" },
     { title: "Complete Address", value: "In front of mahakal petrol pump, Gondia Amgaon - 441902" },
-    { title: "Principal Name", value: "Dr. ABC XYZ" },
     { title: "School Email", value: "ssvpsra@email.com" },
     { title: "Contact Number", value: "+91 7249027622, +91 9359945745" },
   ];
 
-  const documents = [
-    { name: "CBSE Affiliation Certificate", file: "/docs/affiliation.pdf" },
-    { name: "Trust / Society Registration", file: "/docs/trust.pdf" },
-    { name: "No Objection Certificate (NOC)", file: "/docs/noc.pdf" },
-    { name: "Recognition Certificate", file: "/docs/recognition.pdf" },
-    { name: "Building Safety Certificate", file: "/docs/building.pdf" },
-    { name: "Fire Safety Certificate", file: "/docs/fire.pdf" },
-    { name: "Water, Health and Sanitation Certificate", file: "/docs/water.pdf" },
-  ];
+  // const documents = [
+  //   { name: "CBSE Affiliation Certificate", file: "/docs/affiliation.pdf" },
+  //   { name: "Trust / Society Registration", file: "/docs/trust.pdf" },
+  //   { name: "No Objection Certificate (NOC)", file: "/docs/noc.pdf" },
+  //   { name: "Recognition Certificate", file: "/docs/recognition.pdf" },
+  //   { name: "Building Safety Certificate", file: "/docs/building.pdf" },
+  //   { name: "Fire Safety Certificate", file: "/docs/fire.pdf" },
+  //   { name: "Water, Health and Sanitation Certificate", file: "/docs/water.pdf" },
+  // ];
 
-  const results = [
-    { name: "Class X Result (Last 3 Years)", file: "/docs/class10.pdf" },
-    { name: "Class XII Result (Last 3 Years)", file: "/docs/class12.pdf" },
-    { name: "Academic Calendar", file: "/docs/calendar.pdf" },
-  ];
+  // const results = [
+  //   { name: "Class X Result (Last 3 Years)", file: "/docs/class10.pdf" },
+  //   { name: "Class XII Result (Last 3 Years)", file: "/docs/class12.pdf" },
+  //   { name: "Academic Calendar", file: "/docs/calendar.pdf" },
+  // ];
 
   const staff = [
     { name: "Principal", value: "1" },
@@ -67,16 +67,23 @@ export default function MandatoryDisclosure({ setVal }) {
     { name: "Post Graduate Teachers (PGT)", value: "-" },
     { name: "Trained Graduate Teachers (TGT)", value: "16" },
     { name: "Primary Teachers (PRT)", value: "19" },
+    { name: "Teacher Section Ratio", value: "1.5" },
+    { name: "Details of Special Educator:", value: "-" },
+    { name: "Details of Counsellor And Wellness Teacher:", value: "-" },
   ];
 
   const infrastructure = [
-    { name: "Total Campus Area", value: "9,000 sq. m." },
-    { name: "Number of Classrooms", value: "55" },
+    { name: "Total Campus Area of the School (In SQ.MTR)", value: "9,000 sq. m." },
+    { name: "No and Size of the Class Room(In SQ.MTR)", value: "55" },
+    { name: "No and Size of Laboratories including Compurter Labs (In SQ.MTR):", value: "6, 70 SQ. MTR" },
+    { name: "Internet Facility (Y/N):", value: "Yes" },
     { name: "Science Laboratories", value: "3" },
     { name: "Computer Laboratories", value: "1" },
+    { name: "No of Girls Toilets:", value: "10" },
+    { name: "No of Boys Toilets:", value: "8" },
     { name: "Library", value: "1 (5,000+ books)" },
+    // { name: "Sports Facilities", value: "Football Ground, Basketball Court" },
     { name: "Other Facilities", value: "1 Music Room, 1 Auditorium, 1 Dance Room" },
-    { name: "Sports Facilities", value: "Football Ground, Basketball Court" },
   ];
 
   const Section = ({ icon, title, children }) => (

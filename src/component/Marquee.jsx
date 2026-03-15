@@ -3,9 +3,9 @@ export default function Marquee() {
   const items = [
     "CBSE Affiliated",
     "Class I to XII",
-    "25 Years Excellence",
     "Smart Classrooms",
     "Digital Library",
+    "Science Laboratories",
     "Sports Complex"
   ]
 

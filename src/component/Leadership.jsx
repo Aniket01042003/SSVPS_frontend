@@ -2,29 +2,24 @@ export default function MentorMarquee() {
 
   const mentors = [
     {
-      name: "Prof. Rajiv Kulkarni",
-      role: "Academic Mentor",
-      img: "https://randomuser.me/api/portraits/men/14.jpg",
+      name: "Mr Liladhar B Kalantri",
+      img: "/lila.jpeg",
     },
     {
-      name: "Dr. Neha Deshpande",
-      role: "Education Advisor",
-      img: "https://randomuser.me/api/portraits/women/19.jpg",
+      name: "Dr Jitendra W Walake",
+      img: "/walke.jpeg",
     },
     {
-      name: "Mr. Amit Verma",
-      role: "Career Mentor",
-      img: "https://randomuser.me/api/portraits/men/23.jpg",
+      name: "Dr Lalit B Kalantri",
+      img: "/kalantri.jpeg",
     },
     {
-      name: "Mrs. Kavita Sharma",
-      role: "Student Development",
-      img: "https://randomuser.me/api/portraits/women/31.jpg",
+      name: "Dr Vikas Jain",
+      img: "/vikas.jpeg",
     },
     {
-      name: "Mrs. Kavita Sharma",
-      role: "Student Development",
-      img: "https://randomuser.me/api/portraits/women/31.jpg",
+      name: "Mr Rajesh S Goyal",
+      img: "/rajesh.jpeg",
     },
   ];
 
