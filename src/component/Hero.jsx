@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 export default function Hero() {
   const [loaded, setLoaded] = useState(false);
@@ -38,19 +39,19 @@ export default function Hero() {
             {/* Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center md:justify-start">
 
-              <a
+              {/* <a
                 href="#admissions"
                 className="bg-green-500 hover:bg-green-600 transition text-white px-7 py-3 rounded-full shadow-md text-sm sm:text-base"
               >
                 Apply Now
-              </a>
+              </a> */}
 
-              <a
-                href="#about"
+              <Link
+                to="/contact"
                 className="border border-gray-300 hover:bg-gray-100 transition px-7 py-3 rounded-full text-sm sm:text-base"
               >
                 Discover School
-              </a>
+              </Link>
 
             </div>
           </div>
