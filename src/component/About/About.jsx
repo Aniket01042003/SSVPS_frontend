@@ -50,7 +50,7 @@ export default function About({setVal}) {
               From Class I through XII we combine academic rigour,
               moral grounding, physical wellness and cultural pride.
               Our aim is to nurture curious minds while building
-              strong values and leadership qualities for the future.
+              strong values and leadership qualities for the future. 
             </p>
 
           </div>
