@@ -108,6 +108,7 @@ export default function Footer() {
         {/* COPYRIGHT */}
         <div className="border-t border-green-100 mt-16 pt-6 text-center text-sm text-gray-500">
           © {new Date().getFullYear()} Shree Swami Vivekanand Public School. All Rights Reserved.
+         <div>Developed By <strong>Chandram Softwares & Services, Amgaon</strong> - Himanshu Kapse <span className="underline" ><a href="tel:+919518583178">+91 9518583178</a> </span></div>
         </div>
 
       </div>
