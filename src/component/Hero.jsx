@@ -21,13 +21,13 @@ export default function Hero() {
               loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
-            <span className="text-xs sm:text-sm uppercase tracking-widest text-green-700">
-              Admissions Open 2025
+            <span className="text-xs sm:text-lg uppercase tracking-widest text-green-700">
+              Admissions Open 2026
             </span>
 
             <h1 className="font-serif mt-5 text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight">
               Shree Swami{" "}
-              <span className="text-green-600 italic">Vivekananda</span>{" "}
+              <span className="text-green-600 italic">Vivekanand</span>{" "}
               Public School
             </h1>
 

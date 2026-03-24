@@ -72,7 +72,7 @@ export default function Events({ setVal }) {
                   event={{
                     id: event._id,
                     title: event.eventname,
-                    date: new Date(event.date).toLocaleDateString(),
+                    date:(event?.date) && new Date(event?.date).toLocaleDateString(),
                     image: event.masterImg?.url,
                   }}
                 />

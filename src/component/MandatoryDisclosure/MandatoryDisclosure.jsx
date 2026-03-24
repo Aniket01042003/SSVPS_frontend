@@ -40,8 +40,8 @@ export default function MandatoryDisclosure({ setVal }) {
     { title: "Affiliation Number", value: "1131005" },
     { title: "School Code", value: "30977" },
     { title: "Principal Name", value: "Mrs. Smriti Chapariya" },
-    { title: "Complete Address", value: "In front of mahakal petrol pump, Gondia Amgaon - 441902" },
-    { title: "School Email", value: "ssvpsra@email.com" },
+    { title: "Complete Address", value: "In front of mahakali petrol pump, Amgaon, Maharashtra - 441902" },
+    { title: "School Email", value: "ssvpsra@gmail.com" },
     { title: "Contact Number", value: "+91 7249027622, +91 9359945745" },
   ];
 

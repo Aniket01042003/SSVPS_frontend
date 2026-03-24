@@ -57,7 +57,7 @@ export default function Footer() {
 
               <div className="flex gap-3 items-start">
                 <FaMapMarkerAlt className="text-green-600 mt-1 text-2xl" />
-                <p>In front of mahakal petrol pump, Gondia Amgaon, Maharashtra, India - 441902</p>
+                <p>In front of mahakali petrol pump, Amgaon, Maharashtra, India - 441902</p>
               </div>
 
               <div className="flex flex-col gap-2">
@@ -71,8 +71,8 @@ export default function Footer() {
 
                 <div className="flex items-center gap-3">
                   <FaEnvelope className="text-green-600" />
-                  <a href="mailto:ssvpsra@email.com" className="hover:underline">
-                    ssvpsra@email.com
+                  <a href="mailto:ssvpsra@gmail.com" className="hover:underline">
+                    ssvpsra@gmail.com
                   </a>
                 </div>
               </div>

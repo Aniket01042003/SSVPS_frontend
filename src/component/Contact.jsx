@@ -68,7 +68,7 @@ export default function Contact() {
 
                 <p className="text-gray-600 text-sm mt-1">
                   Shree Swami Vivekanand Public School <br />
-                  In front of mahakal petrol pump, Gondia Amgaon - 441902
+                  In front of mahakali petrol pump, Amgaon, Maharashtra - 441902
                 </p>
               </div>
 

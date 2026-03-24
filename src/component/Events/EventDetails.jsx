@@ -132,7 +132,7 @@ export default function EventDetails({ setVal }) {
           </h1>
 
           <span className="inline-block mt-3 text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full">
-            {new Date(event.date).toLocaleDateString()}
+            {event?.date}
           </span>
 
         </div>
@@ -211,7 +211,7 @@ export default function EventDetails({ setVal }) {
             </h2>
 
             <p className="text-gray-600 mb-4">
-              {new Date(event.date).toLocaleDateString()}
+              {(event?.date)}
             </p>
 
             <p className="text-gray-600 leading-relaxed">
