@@ -8,6 +8,7 @@ import Testimonials from "./Testimonials.jsx"
 import Contact from "./Contact.jsx"
 import { useEffect } from "react"
 import Leadership from "./Leadership.jsx"
+import ResultSec from "./Results/ResultSec.jsx"
 
 export default function Home({ setVal }) {
 
@@ -24,6 +25,7 @@ export default function Home({ setVal }) {
       <Marquee />
 
       {/* <Achievements /> */}
+      <ResultSec/>
 
       <Leadership />
 
