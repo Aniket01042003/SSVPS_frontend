@@ -3,7 +3,6 @@ import { Link } from "react-router";
 
 export default function Hero() {
   const [loaded, setLoaded] = useState(false);
-
   
   useEffect(() => {
     setLoaded(true);
