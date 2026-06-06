@@ -63,10 +63,11 @@ export default function MandatoryDisclosure({ setVal }) {
 
   const staff = [
     { name: "Principal", value: "1" },
-    { name: "Total Teachers", value: "50" },
-    { name: "Post Graduate Teachers (PGT)", value: "-" },
-    { name: "Trained Graduate Teachers (TGT)", value: "16" },
-    { name: "Primary Teachers (PRT)", value: "19" },
+    { name: "Total Teachers", value: "52" },
+    { name: "Post Graduate Teachers (PGT)", value: "4" },
+    { name: "Trained Graduate Teachers (TGT)", value: "12" },
+    { name: "Physical Education Teachers (PET)", value: "1" },
+    { name: "Primary Teachers (PRT)", value: "35" },
     { name: "Teacher Section Ratio", value: "1.5" },
     { name: "Details of Special Educator:", value: "-" },
     { name: "Details of Counsellor And Wellness Teacher:", value: "-" },
